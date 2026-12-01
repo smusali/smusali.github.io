@@ -1,0 +1,28 @@
+---
+import Card from "@/components/Card.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import { formatLink, pageTitle, site } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const summary = "Public email and profiles.";
+---
+
+<BaseLayout title={pageTitle("Contact")} description={summary}>
+  <Container>
+    <Section title="Contact">
+      <p class="mt-6 max-w-prose text-lg text-muted">{summary}</p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+        {
+          site.social.map((item) => (
+            <li>
+              <Card title={item.label} href={item.href}>
+                {formatLink(item.href)}
+              </Card>
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  title: string;
+  summary: string;
+}
+
+const { title, summary } = Astro.props;
+---
+
+<BaseLayout title={pageTitle(title)} description={summary}>
+  <Container>
+    <Section title={title}>
+      <p class="mt-6 max-w-prose text-lg text-muted">{summary}</p>
+    </Section>
+  </Container>
+</BaseLayout>

@@ -1,11 +1,22 @@
 ---
+import Button from "@/components/Button.astro";
 import Container from "@/components/Container.astro";
-import { site } from "@/data/site";
+import Section from "@/components/Section.astro";
+import { primaryAction, secondaryAction } from "@/data/navigation";
+import { pageTitle, site } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title={site.name} description={site.description}>
+<BaseLayout title={pageTitle(site.name)} description={site.description}>
   <Container>
-    <h1 class="text-3xl font-semibold tracking-tight">{site.name}</h1>
+    <Section>
+      <h1 class="font-serif text-5xl tracking-tight text-ink md:text-6xl">{site.name}</h1>
+      <p class="mt-4 font-serif text-2xl text-muted">{site.role}</p>
+      <p class="mt-8 max-w-prose text-lg leading-relaxed text-ink">{site.description}</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <Button href={primaryAction.href}>{primaryAction.label}</Button>
+        <Button href={secondaryAction.href} variant="secondary">{secondaryAction.label}</Button>
+      </div>
+    </Section>
   </Container>
 </BaseLayout>

@@ -1,0 +1,58 @@
+---
+import { isCurrentPath, navigation } from "@/data/navigation";
+import { site } from "@/data/site";
+import Container from "@/components/Container.astro";
+
+const pathname = Astro.url.pathname;
+---
+
+<header
+  class="sticky top-0 z-10 min-h-(--header-height) border-b border-line bg-paper"
+  data-site-header
+>
+  <Container class="relative flex min-h-(--header-height) items-center justify-between gap-6">
+    <a class="font-serif text-lg text-ink" href="/">{site.name}</a>
+    <button
+      class="px-1 py-2 text-sm text-ink md:hidden"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      Menu
+    </button>
+    <nav class="max-md:absolute max-md:inset-x-0 max-md:top-full" aria-label="Main">
+      <ul
+        id="site-nav"
+        class="flex flex-col gap-3 px-6 py-4 max-md:border-b max-md:border-line max-md:bg-paper md:flex-row md:items-center md:gap-8 md:p-0"
+      >
+        {
+          navigation.map((item) => {
+            const current = isCurrentPath(pathname, item.href);
+
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={current ? "page" : undefined}
+                  class:list={[
+                    "text-sm",
+                    current
+                      ? "text-teal underline decoration-brass decoration-1 underline-offset-4"
+                      : "text-ink hover:text-teal",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </Container>
+</header>
+
+<script>
+  import "@/scripts/site-nav";
+</script>

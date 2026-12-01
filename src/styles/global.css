@@ -1,1 +1,38 @@
 @import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+
+  --color-paper: #f4f1ea;
+  --color-ink: #243038;
+  --color-muted: #4a565c;
+  --color-teal: #1e5652;
+  --color-brass: #8d7349;
+  --color-line: #ddd4c4;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --container-page: 64rem;
+}
+
+:root {
+  --header-height: 4.25rem;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: var(--header-height);
+  background-color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+@media (width < 48rem) {
+  [data-site-header]:not([data-nav-ready]) #site-nav {
+    display: none;
+  }
+}

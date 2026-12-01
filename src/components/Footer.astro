@@ -1,0 +1,12 @@
+---
+import Container from "@/components/Container.astro";
+import SocialLinks from "@/components/SocialLinks.astro";
+import { site } from "@/data/site";
+---
+
+<footer class="border-t border-line">
+  <Container class="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <p class="font-serif text-lg text-ink">{site.name}</p>
+    <SocialLinks />
+  </Container>
+</footer>

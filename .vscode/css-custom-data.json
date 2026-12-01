@@ -1,0 +1,9 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@theme",
+      "description": "Tailwind theme tokens. Each variable in this block defines a utility."
+    }
+  ]
+}
