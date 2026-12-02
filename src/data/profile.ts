@@ -1,5 +1,7 @@
 /** Professional profile shared by the site and the resume PDF. */
 
+import { requireProject, type ProjectSlug } from "@/data/projects";
+
 export interface SocialLink {
   label: "GitHub" | "LinkedIn" | "X" | "Email";
   href: string;
@@ -100,6 +102,25 @@ export const resumeSections: ResumeSections = {
 
 const summary =
   "Technical lead and software engineer with 10+ years building production systems at North American startups, including two Y Combinator companies. I specialize in AI-native platforms, backend architecture, and the infrastructure that makes AI products reliable in production: MCP integrations, secure data pipelines, observability, and PII-safe workflows.";
+
+const resumeProjectSlugs = [
+  "checkowners",
+  "mcp4api",
+  "mcp-cross-exam",
+  "echochain",
+] as const satisfies readonly ProjectSlug[];
+
+function resumeProjects(): readonly ProfileProject[] {
+  return resumeProjectSlugs.map((slug) => {
+    const project = requireProject(slug);
+
+    return {
+      name: project.name,
+      summary: project.summary,
+      repository: project.repository,
+    };
+  });
+}
 
 export const profile = {
   name: "Samir Musali",
@@ -223,31 +244,7 @@ export const profile = {
       items: ["Google Cloud", "AWS", "ClickHouse", "PostgreSQL", "Docker", "Terraform"],
     },
   ],
-  projects: [
-    {
-      name: "checkOwners",
-      summary:
-        "Infers code ownership from Git history and review evidence, and surfaces knowledge-concentration risks.",
-      repository: "https://github.com/smusali/checkOwners",
-    },
-    {
-      name: "mcp4api",
-      summary: "Generates MCP servers from OpenAPI specifications and verifies the generated tools.",
-      repository: "https://github.com/smusali/mcp4api",
-    },
-    {
-      name: "mcp-cross-exam",
-      summary:
-        "Audits MCP servers for protocol violations, session failures, and tool-contract inconsistencies.",
-      repository: "https://github.com/smusali/mcp-cross-exam",
-    },
-    {
-      name: "echoChain",
-      summary:
-        "Measures information degradation, factual consistency, and semantic drift across LLM transformations.",
-      repository: "https://github.com/smusali/echoChain",
-    },
-  ],
+  projects: resumeProjects(),
   languages: [
     { name: "English", proficiency: "Full professional proficiency" },
     { name: "Azerbaijani", proficiency: "Native or bilingual proficiency" },

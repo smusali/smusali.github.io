@@ -1,0 +1,53 @@
+---
+import Button from "@/components/Button.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import { projectLinks, projects, type Project } from "@/data/projects";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+interface Props {
+  project: Project;
+}
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const links = projectLinks(project);
+---
+
+<BaseLayout title={pageTitle(project.name)} description={project.summary}>
+  <Container>
+    <Section title={project.name}>
+      <p class="mt-6 max-w-prose text-lg text-muted">{project.summary}</p>
+      <p class="mt-4 text-ink">{project.technologies.join(", ")}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {
+          links.map((link) => (
+            <Button href={link.href} variant="secondary">
+              {link.label}
+            </Button>
+          ))
+        }
+      </div>
+      <h2 class="mt-16 font-serif text-3xl text-ink">Problem</h2>
+      <p class="mt-4 max-w-prose text-lg leading-relaxed text-ink">{project.problem}</p>
+      <h2 class="mt-16 font-serif text-3xl text-ink">Solution</h2>
+      <p class="mt-4 max-w-prose text-lg leading-relaxed text-ink">{project.solution}</p>
+      <h2 class="mt-16 font-serif text-3xl text-ink">Architecture</h2>
+      <p class="mt-4 max-w-prose text-lg leading-relaxed text-ink">{project.architecture}</p>
+      <h2 class="mt-16 font-serif text-3xl text-ink">Technical highlights</h2>
+      <ul class="mt-4 max-w-prose list-disc space-y-1 pl-5 text-ink">
+        {project.highlights.map((highlight) => <li>{highlight}</li>)}
+      </ul>
+      <p class="mt-12">
+        <a class="text-ink hover:text-teal" href="/projects/">All work</a>
+      </p>
+    </Section>
+  </Container>
+</BaseLayout>
