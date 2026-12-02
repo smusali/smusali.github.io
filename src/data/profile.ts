@@ -1,6 +1,7 @@
 /** Professional profile shared by the site and the resume PDF. */
 
 import { requireProject, type ProjectSlug } from "@/data/projects";
+import { siteOrigin } from "@/data/site-origin";
 
 export interface SocialLink {
   label: "GitHub" | "LinkedIn" | "X" | "Email";
@@ -226,7 +227,7 @@ export const profile = {
   role: "Software Engineer & Open-Source Builder",
   description: "I build the infrastructure behind ambitious products.",
   location: "San Francisco, California",
-  url: "https://smusali.dev",
+  url: siteOrigin,
   summary,
   biography: [
     summary,

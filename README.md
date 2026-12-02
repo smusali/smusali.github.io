@@ -35,7 +35,7 @@ src/pages/       routes
 src/styles/      global CSS
 ```
 
-`url` in `src/data/site.ts` is the single source for the canonical origin. `astro.config.ts` reads it. Page heads build canonical links from that configured origin.
+`siteOrigin` in `src/data/site-origin.ts` is the single source for the canonical origin. `src/data/profile.ts` and the documentation URLs read it. `astro.config.ts` reads `url` from `src/data/site.ts`, which copies `profile.url`. Page heads build canonical links from that configured origin.
 
 ## Manual setup
 
@@ -53,8 +53,10 @@ The user-site repository already exists at [github.com/smusali/smusali.github.io
 
 Keep these two places identical:
 
-- `url` in `src/data/site.ts` (`https://smusali.dev`)
+- `siteOrigin` in `src/data/site-origin.ts` (`https://smusali.dev`)
 - the single line in `public/CNAME` (`smusali.dev`, hostname only)
+
+Documentation URLs are built from `siteOrigin`, so they follow that value.
 
 ### When you are ready to publish
 
@@ -66,3 +68,29 @@ Leave GitHub Pages off until the deploy workflow is in the repository. Pushing `
    - four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - one `CNAME` on `www` to `smusali.github.io`
 4. Confirm `https://smusali.dev` loads and `https://www.smusali.dev` redirects to the apex. No other host, adapter, or paid plan is required.
+
+### Documentation sites
+
+The four project sites stay in their own repositories and deploy on their own. After the user site custom domain is active, GitHub serves them at `https://smusali.dev/<repository>/`. This repository does not copy those docs, and it must not add pages or files at `checkOwners`, `echoChain`, `mcp4api`, or `mcp-cross-exam`.
+
+Those URLs currently show the Squarespace "Coming Soon" page. Change each project's `site_url` only after `https://smusali.dev/<repository>/` returns the documentation site. A redeploy before that writes canonical URLs at the parking page.
+
+In each of `checkOwners`, `echoChain`, `mcp4api`, and `mcp-cross-exam`:
+
+1. Leave the repository Pages custom domain empty. Do not add a `CNAME` file under `docs/` or on `gh-pages`.
+2. Set `site_url` in `mkdocs.yml` to the matching URL below. Keep the repository name's exact case and a trailing slash. Set `Documentation` in `pyproject.toml` to the same URL.
+   - `https://smusali.dev/checkOwners/`
+   - `https://smusali.dev/echoChain/`
+   - `https://smusali.dev/mcp4api/`
+   - `https://smusali.dev/mcp-cross-exam/`
+3. In `checkOwners`, replace the lowercase `checkowners` Pages path in both files. GitHub repository links may stay lowercase. Pages paths may not.
+4. Push `main`. The existing docs workflow republishes the `dev` version. That refreshes the public site for `echoChain`, `mcp4api`, and `mcp-cross-exam`, because `latest` is an alias of `dev`.
+5. `checkOwners` also needs the released version rebuilt. `latest` is an alias of `0.7.0`, and a push to `main` does not rebuild it. From tag `v0.7.0`, reapply only the `site_url` change, then run `mike deploy 0.7.0 --push --update-aliases latest` and `mike set-default latest --push`. Do not publish current `main` as `0.7.0`.
+
+After the domain cutover, confirm each site:
+
+- The root URL redirects into `latest/`, and CSS plus `latest/search/search_index.json` load.
+- Search returns results. The canonical href is on `https://smusali.dev/<repository>/...` and that URL returns 200.
+- `https://smusali.github.io/<repository>/latest/` redirects to the same path on `smusali.dev`.
+
+GitHub redirects the old `smusali.github.io/<repository>/...` links, including versioned paths, after the custom domain is active. This site does not add its own redirect files.

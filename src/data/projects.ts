@@ -1,5 +1,24 @@
 /** Open-source projects shared by the portfolio pages and the resume. */
 
+import { siteOrigin } from "@/data/site-origin";
+
+const githubOwner = "smusali";
+
+type RepositoryName = "checkOwners" | "echoChain" | "mcp4api" | "mcp-cross-exam";
+
+interface ProjectLocations {
+  repository: string;
+  documentation: string;
+}
+
+/** Pages path is the repository name. GitHub Pages paths are case-sensitive. */
+function projectLocations(repositoryName: RepositoryName): ProjectLocations {
+  return {
+    repository: `https://github.com/${githubOwner}/${repositoryName}`,
+    documentation: new URL(`${repositoryName}/`, `${siteOrigin}/`).href,
+  };
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -39,8 +58,7 @@ export const projects = [
     ],
     technologies: ["Python", "Git"],
     featured: true,
-    repository: "https://github.com/smusali/checkOwners",
-    documentation: "https://smusali.github.io/checkOwners/",
+    ...projectLocations("checkOwners"),
     packageUrl: "https://pypi.org/project/checkowners/",
   },
   {
@@ -59,8 +77,7 @@ export const projects = [
     ],
     technologies: ["Python"],
     featured: true,
-    repository: "https://github.com/smusali/echoChain",
-    documentation: "https://smusali.github.io/echoChain/",
+    ...projectLocations("echoChain"),
     packageUrl: "https://pypi.org/project/echoChain/",
   },
   {
@@ -79,8 +96,7 @@ export const projects = [
     ],
     technologies: ["Python", "OpenAPI", "MCP"],
     featured: true,
-    repository: "https://github.com/smusali/mcp4api",
-    documentation: "https://smusali.github.io/mcp4api/",
+    ...projectLocations("mcp4api"),
     packageUrl: "https://pypi.org/project/mcp4api/",
   },
   {
@@ -100,8 +116,7 @@ export const projects = [
     ],
     technologies: ["Python", "MCP"],
     featured: true,
-    repository: "https://github.com/smusali/mcp-cross-exam",
-    documentation: "https://smusali.github.io/mcp-cross-exam/",
+    ...projectLocations("mcp-cross-exam"),
     packageUrl: "https://pypi.org/project/mcp-cross-exam/",
   },
 ] as const satisfies readonly Project[];

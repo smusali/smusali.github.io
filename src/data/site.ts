@@ -1,4 +1,4 @@
-/** Public site identity. The hostname in public/CNAME must match url. */
+/** Public site identity. url comes from siteOrigin, and public/CNAME must match its hostname. */
 
 import { profile, type SocialLink } from "@/data/profile";
 
