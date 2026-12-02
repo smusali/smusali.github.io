@@ -1,0 +1,32 @@
+---
+import Container from "@/components/Container.astro";
+import JourneyCard from "@/components/JourneyCard.astro";
+import Section from "@/components/Section.astro";
+import { publishedJourneys } from "@/data/journeys";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const summary = "Photographs from the road.";
+const entries = await publishedJourneys();
+---
+
+<BaseLayout title={pageTitle("Journeys")} description={summary}>
+  <Container>
+    <Section title="Journeys">
+      <p class="mt-6 max-w-prose text-lg text-muted">{summary}</p>
+      {
+        entries.length === 0 ? (
+          <p class="mt-10 text-muted">No photographs are published yet.</p>
+        ) : (
+          <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {entries.map((entry) => (
+              <li class="h-full">
+                <JourneyCard entry={entry} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </Section>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+import { render } from "astro:content";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import { formatPublished, publishedDateTime, publishedWriting, type WritingEntry } from "@/data/writing";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/prose.css";
+
+interface Props {
+  entry: WritingEntry;
+}
+
+export async function getStaticPaths() {
+  const entries = await publishedWriting();
+
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const published = formatPublished(entry.data.published);
+const datetime = publishedDateTime(entry.data.published);
+---
+
+<BaseLayout title={pageTitle(entry.data.title)} description={entry.data.description}>
+  <Container>
+    <Section title={entry.data.title}>
+      <p class="mt-6 text-sm text-muted">
+        <time datetime={datetime}>{published}</time>
+      </p>
+      {entry.data.tags.length > 0 && <p class="mt-2 text-sm text-ink">{entry.data.tags.join(", ")}</p>}
+      <p class="mt-6 max-w-prose text-lg text-muted">{entry.data.description}</p>
+      <div class="prose mt-10">
+        <Content />
+      </div>
+      <p class="mt-12">
+        <a class="text-ink hover:text-teal" href="/writing/">All writing</a>
+      </p>
+    </Section>
+  </Container>
+</BaseLayout>

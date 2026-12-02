@@ -1,0 +1,32 @@
+---
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import WritingCard from "@/components/WritingCard.astro";
+import { publishedWriting } from "@/data/writing";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const summary = "Essays and notes on software and infrastructure.";
+const entries = await publishedWriting();
+---
+
+<BaseLayout title={pageTitle("Writing")} description={summary}>
+  <Container>
+    <Section title="Writing">
+      <p class="mt-6 max-w-prose text-lg text-muted">{summary}</p>
+      {
+        entries.length === 0 ? (
+          <p class="mt-10 text-muted">No essays are published yet.</p>
+        ) : (
+          <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+            {entries.map((entry) => (
+              <li class="h-full">
+                <WritingCard entry={entry} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </Section>
+  </Container>
+</BaseLayout>

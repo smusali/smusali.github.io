@@ -1,0 +1,69 @@
+---
+import { Picture } from "astro:assets";
+import { render } from "astro:content";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import { displaySize, placeAndYear, publishedJourneys, type JourneyEntry } from "@/data/journeys";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import "@/styles/prose.css";
+
+interface Props {
+  entry: JourneyEntry;
+}
+
+export async function getStaticPaths() {
+  const entries = await publishedJourneys();
+
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const size = displaySize(entry.data.image);
+const place = placeAndYear(entry.data.location, entry.data.year);
+const story = entry.body?.trim() ?? "";
+const caption = entry.data.caption;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={pageTitle(entry.data.title)} description={caption ?? entry.data.alt}>
+  <Container>
+    <Section title={entry.data.title}>
+      <figure class="mt-8">
+        <Picture
+          src={entry.data.image}
+          alt={entry.data.alt}
+          formats={["avif", "webp"]}
+          layout="constrained"
+          width={size.width}
+          height={size.height}
+          fit="contain"
+          loading="eager"
+          fetchpriority="high"
+          class="block w-full"
+        />
+        {
+          (caption !== undefined || place !== undefined) && (
+            <figcaption class="mt-3 max-w-prose text-sm leading-relaxed text-muted">
+              {caption !== undefined && <span class="block">{caption}</span>}
+              {place !== undefined && <span class="block">{place}</span>}
+            </figcaption>
+          )
+        }
+      </figure>
+      {
+        story.length > 0 && (
+          <div class="prose mt-10">
+            <Content />
+          </div>
+        )
+      }
+      <p class="mt-12">
+        <a class="text-ink hover:text-teal" href="/journeys/">All journeys</a>
+      </p>
+    </Section>
+  </Container>
+</BaseLayout>

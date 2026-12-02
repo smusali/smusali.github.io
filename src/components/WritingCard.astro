@@ -1,0 +1,26 @@
+---
+import { formatPublished, publishedDateTime, type WritingEntry } from "@/data/writing";
+
+interface Props {
+  entry: WritingEntry;
+}
+
+const { entry } = Astro.props;
+const published = formatPublished(entry.data.published);
+const datetime = publishedDateTime(entry.data.published);
+---
+
+<article class="flex h-full flex-col border border-brass px-5 py-5">
+  <h2 class="font-serif text-xl text-ink">
+    <a class="hover:text-teal" href={`/writing/${entry.id}/`}>{entry.data.title}</a>
+  </h2>
+  <p class="mt-2 text-sm text-muted">
+    <time datetime={datetime}>{published}</time>
+  </p>
+  <p class="mt-2 text-sm leading-relaxed text-muted">{entry.data.description}</p>
+  {
+    entry.data.tags.length > 0 && (
+      <p class="mt-auto pt-4 text-sm text-ink">{entry.data.tags.join(", ")}</p>
+    )
+  }
+</article>

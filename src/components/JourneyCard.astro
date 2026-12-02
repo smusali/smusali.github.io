@@ -1,0 +1,31 @@
+---
+import { Picture } from "astro:assets";
+import { placeAndYear, type JourneyEntry } from "@/data/journeys";
+
+interface Props {
+  entry: JourneyEntry;
+}
+
+const { entry } = Astro.props;
+const place = placeAndYear(entry.data.location, entry.data.year);
+---
+
+<article class="flex h-full flex-col border border-brass">
+  <a class="flex h-full flex-col text-ink hover:text-teal" href={`/journeys/${entry.id}/`}>
+    <Picture
+      src={entry.data.image}
+      alt={entry.data.alt}
+      formats={["avif", "webp"]}
+      layout="constrained"
+      width={1200}
+      height={800}
+      fit="cover"
+      position="center"
+      class="block w-full"
+    />
+    <span class="flex flex-col gap-1 px-5 py-5">
+      <span class="font-serif text-xl">{entry.data.title}</span>
+      {place !== undefined && <span class="text-sm text-muted">{place}</span>}
+    </span>
+  </a>
+</article>
