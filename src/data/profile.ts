@@ -46,6 +46,15 @@ export interface ProfileProject {
   repository: string;
 }
 
+export interface CitedExperience {
+  title: string;
+  organization: string;
+  organizationUrl?: string;
+  location: string;
+  range: DateRange;
+  highlights: readonly string[];
+}
+
 export interface SpokenLanguage {
   name: string;
   proficiency: string;
@@ -122,6 +131,96 @@ function resumeProjects(): readonly ProfileProject[] {
   });
 }
 
+const experienceEntries = [
+  {
+    title: "Technical Lead",
+    organization: "HockeyStack",
+    organizationUrl: "https://www.hockeystack.com",
+    location: "San Francisco, California",
+    range: { start: { year: 2025, month: 11 }, end: null },
+    highlights: [
+      "Led Data and API Platform from roadmap through customer-facing release",
+      "Built secure MCP infrastructure for agent access to external tools",
+      "Enabled 1,000+ Composio connectors with OAuth and in-chat setup",
+      "Built real-time Gmail ingestion with GCP Pub/Sub and ClickHouse",
+      "Shipped Google Calendar and Outlook sync for agent workflows",
+      "Shipped a 3-layer Object Registry for HubSpot and Salesforce",
+      "Improved agent context using email messages, calendar events, and meeting notes",
+      "Hardened sync monitoring, PII safety, CI, and production deploys",
+    ],
+  },
+  {
+    title: "Senior Software Engineer",
+    organization: "Evidently",
+    location: "San Francisco, California",
+    range: { start: { year: 2024, month: 5 }, end: { year: 2025, month: 11 } },
+    highlights: [
+      "Migrated 12 GraphQL endpoints to FastAPI, reducing p95 latency by 35%",
+      "Built cross-service tracing and middleware to log each error once",
+      "Built Gemini OCR summarizer processing 10k+ clinical pages/day",
+      "Automated SQL reporting across datasets with 1M+ rows",
+      "Built API smoke and load tests using ApacheBench",
+      "Built GCP-to-Slack alert triage with one-click trace links",
+    ],
+  },
+  {
+    title: "Senior Python Backend Engineer",
+    organization: "Authentik Security",
+    organizationUrl: "https://goauthentik.io",
+    location: "Remote",
+    range: { start: { year: 2023, month: 1 }, end: { year: 2024, month: 5 } },
+    highlights: [
+      "Built GitLab OAuth source to expand federated SSO options",
+      "Added configurable denial messages to authentication flows",
+      "Handled LDAP password exceptions for Lightweight LDAP (LLDAP) compatibility",
+      "Improved developer setup docs and authentication error handling",
+    ],
+  },
+  {
+    title: "Software Engineer",
+    organization: "BenchSci",
+    organizationUrl: "https://www.benchsci.com",
+    location: "Toronto, Ontario",
+    range: { start: { year: 2021, month: 7 }, end: { year: 2023, month: 1 } },
+    highlights: [
+      "Built SLO-based alerting for critical API endpoints",
+      "Built SLO dashboards for 12 APIs; cut error-budget alerts by 40%",
+      "Automated Google Cloud Monitoring provisioning via Terraform",
+      "Profiled search queries with the Search team, saving $18K/month",
+      "Collaborated with Infrastructure to streamline CI/CD pipelines",
+    ],
+  },
+  {
+    title: "Software Engineer",
+    organization: "Mezmo",
+    organizationUrl: "https://www.mezmo.com",
+    location: "Toronto, Ontario",
+    range: { start: { year: 2017, month: 12 }, end: { year: 2021, month: 7 } },
+    highlights: [
+      "Led design and delivery of cloud-native logging integrations",
+      "Built Docker, CircleCI, AWS CloudWatch, and S3 integrations for log ingestion",
+      "Maintained LogDNA CLI and Python, Ruby, and Node.js libraries",
+      "Built CI pipelines for open-source and internal repositories; cut build times by 60%",
+    ],
+  },
+  {
+    title: "Software Developer",
+    organization: "NuraLogix Corporation",
+    organizationUrl: "https://nuralogix.ai",
+    location: "Toronto, Ontario",
+    range: { start: { year: 2016, month: 5 }, end: { year: 2017, month: 12 } },
+    highlights: [
+      "Built Flask, Tornado, Meteor, and Express APIs for data retrieval",
+      "Developed gRPC/Protobuf calls and WebRTC/Kurento communication",
+      "Implemented Python wrappers for PostgreSQL, Redis, and StatsD",
+      "Built Mocha/Chai end-to-end tests covering 85% of API endpoints",
+    ],
+  },
+] as const satisfies readonly ExperienceRole[];
+
+/** Widened so an optional organization URL stays readable on every role. */
+const experience: readonly ExperienceRole[] = experienceEntries;
+
 export const profile = {
   name: "Samir Musali",
   role: "Software Engineer & Open-Source Builder",
@@ -140,92 +239,7 @@ export const profile = {
     { label: "X", href: "https://x.com/samirmusali" },
     { label: "Email", href: "mailto:samir.musali@gmail.com" },
   ],
-  experience: [
-    {
-      title: "Technical Lead",
-      organization: "HockeyStack",
-      organizationUrl: "https://www.hockeystack.com",
-      location: "San Francisco, California",
-      range: { start: { year: 2025, month: 11 }, end: null },
-      highlights: [
-        "Led Data and API Platform from roadmap through customer-facing release",
-        "Built secure MCP infrastructure for agent access to external tools",
-        "Enabled 1,000+ Composio connectors with OAuth and in-chat setup",
-        "Built real-time Gmail ingestion with GCP Pub/Sub and ClickHouse",
-        "Shipped Google Calendar and Outlook sync for agent workflows",
-        "Shipped a 3-layer Object Registry for HubSpot and Salesforce",
-        "Improved agent context using email messages, calendar events, and meeting notes",
-        "Hardened sync monitoring, PII safety, CI, and production deploys",
-      ],
-    },
-    {
-      title: "Senior Software Engineer",
-      organization: "Evidently",
-      location: "San Francisco, California",
-      range: { start: { year: 2024, month: 5 }, end: { year: 2025, month: 11 } },
-      highlights: [
-        "Migrated 12 GraphQL endpoints to FastAPI, reducing p95 latency by 35%",
-        "Built cross-service tracing and middleware to log each error once",
-        "Built Gemini OCR summarizer processing 10k+ clinical pages/day",
-        "Automated SQL reporting across datasets with 1M+ rows",
-        "Built API smoke and load tests using ApacheBench",
-        "Built GCP-to-Slack alert triage with one-click trace links",
-      ],
-    },
-    {
-      title: "Senior Python Backend Engineer",
-      organization: "Authentik Security",
-      organizationUrl: "https://goauthentik.io",
-      location: "Remote",
-      range: { start: { year: 2023, month: 1 }, end: { year: 2024, month: 5 } },
-      highlights: [
-        "Built GitLab OAuth source to expand federated SSO options",
-        "Added configurable denial messages to authentication flows",
-        "Handled LDAP password exceptions for Lightweight LDAP (LLDAP) compatibility",
-        "Improved developer setup docs and authentication error handling",
-      ],
-    },
-    {
-      title: "Software Engineer",
-      organization: "BenchSci",
-      organizationUrl: "https://www.benchsci.com",
-      location: "Toronto, Ontario",
-      range: { start: { year: 2021, month: 7 }, end: { year: 2023, month: 1 } },
-      highlights: [
-        "Built SLO-based alerting for critical API endpoints",
-        "Built SLO dashboards for 12 APIs; cut error-budget alerts by 40%",
-        "Automated Google Cloud Monitoring provisioning via Terraform",
-        "Profiled search queries with the Search team, saving $18K/month",
-        "Collaborated with Infrastructure to streamline CI/CD pipelines",
-      ],
-    },
-    {
-      title: "Software Engineer",
-      organization: "Mezmo",
-      organizationUrl: "https://www.mezmo.com",
-      location: "Toronto, Ontario",
-      range: { start: { year: 2017, month: 12 }, end: { year: 2021, month: 7 } },
-      highlights: [
-        "Led design and delivery of cloud-native logging integrations",
-        "Built Docker, CircleCI, AWS CloudWatch, and S3 integrations for log ingestion",
-        "Maintained LogDNA CLI and Python, Ruby, and Node.js libraries",
-        "Built CI pipelines for open-source and internal repositories; cut build times by 60%",
-      ],
-    },
-    {
-      title: "Software Developer",
-      organization: "NuraLogix Corporation",
-      organizationUrl: "https://nuralogix.ai",
-      location: "Toronto, Ontario",
-      range: { start: { year: 2016, month: 5 }, end: { year: 2017, month: 12 } },
-      highlights: [
-        "Built Flask, Tornado, Meteor, and Express APIs for data retrieval",
-        "Developed gRPC/Protobuf calls and WebRTC/Kurento communication",
-        "Implemented Python wrappers for PostgreSQL, Redis, and StatsD",
-        "Built Mocha/Chai end-to-end tests covering 85% of API endpoints",
-      ],
-    },
-  ],
+  experience,
   education: [
     {
       credential: "Bachelor's degree",
@@ -285,4 +299,47 @@ export function requireSocial(label: SocialLink["label"]): SocialLink {
   }
 
   return match;
+}
+
+type ExperienceEntry = (typeof experienceEntries)[number];
+
+export type Organization = ExperienceEntry["organization"];
+
+export type HighlightOf<O extends Organization> = Extract<
+  ExperienceEntry,
+  { organization: O }
+>["highlights"][number];
+
+export function requireRole(organization: Organization): ExperienceRole {
+  const match = experienceEntries.find((role) => role.organization === organization);
+
+  if (match === undefined) {
+    throw new Error("Experience is missing.");
+  }
+
+  return match;
+}
+
+export function citeExperience<const O extends Organization>(
+  organization: O,
+  highlights: readonly HighlightOf<O>[],
+): CitedExperience {
+  const role = requireRole(organization);
+
+  return {
+    title: role.title,
+    organization: role.organization,
+    organizationUrl: role.organizationUrl,
+    location: role.location,
+    range: role.range,
+    highlights: highlights.map((highlight) => {
+      const match = role.highlights.find((item) => item === highlight);
+
+      if (match === undefined) {
+        throw new Error("Highlight is missing.");
+      }
+
+      return match;
+    }),
+  };
 }

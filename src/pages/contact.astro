@@ -1,20 +1,34 @@
 ---
+import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
 import Section from "@/components/Section.astro";
-import { formatLink, pageTitle, site } from "@/data/site";
+import { collaborationSubject } from "@/data/consulting";
+import { requireSocial } from "@/data/profile";
+import { formatLink, pageTitle, site, withMailSubject } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
-const summary = "Public email and profiles.";
+const summary =
+  "Email for consulting, technical advisory, and collaboration. Public profiles are listed below.";
+const guidance =
+  "A useful note names the problem, the constraint, and whether you want advice or hands-on help.";
+const email = requireSocial("Email");
+const emailHref = withMailSubject(email.href, collaborationSubject);
+const channels = site.social.filter((item) => item.label !== "Email");
 ---
 
 <BaseLayout title={pageTitle("Contact")} description={summary}>
   <Container>
     <Section title="Contact">
       <p class="mt-6 max-w-prose text-lg text-muted">{summary}</p>
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <Button href={emailHref}>Email</Button>
+        <a class="text-ink hover:text-teal" href={emailHref}>{formatLink(email.href)}</a>
+      </div>
+      <p class="mt-6 max-w-prose text-ink">{guidance}</p>
       <ul class="mt-10 grid gap-4 sm:grid-cols-2">
         {
-          site.social.map((item) => (
+          channels.map((item) => (
             <li>
               <Card title={item.label} href={item.href}>
                 {formatLink(item.href)}
@@ -23,6 +37,9 @@ const summary = "Public email and profiles.";
           ))
         }
       </ul>
+      <p class="mt-10">
+        <a class="text-ink hover:text-teal" href="/consulting/">Consulting</a>
+      </p>
     </Section>
   </Container>
 </BaseLayout>

@@ -36,6 +36,16 @@ export function pageTitle(title: string): string {
   return `${title} · ${site.name}`;
 }
 
+export function withMailSubject(href: string, subject: string): string {
+  if (!href.startsWith("mailto:")) {
+    throw new Error("Email link is missing.");
+  }
+
+  const url = new URL(href);
+  url.searchParams.set("subject", subject);
+  return url.href;
+}
+
 export function formatLink(href: string): string {
   if (href.startsWith("mailto:")) {
     return href.slice("mailto:".length);
