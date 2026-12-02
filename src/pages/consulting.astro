@@ -2,6 +2,7 @@
 import Button from "@/components/Button.astro";
 import Container from "@/components/Container.astro";
 import Section from "@/components/Section.astro";
+import TextLink from "@/components/TextLink.astro";
 import {
   collaborationOptions,
   collaborationSubject,
@@ -52,9 +53,7 @@ const emailHref = withMailSubject(requireSocial("Email").href, collaborationSubj
                 {role.title}
                 {", "}
                 {role.organizationUrl ? (
-                  <a class="hover:text-teal" href={role.organizationUrl}>
-                    {role.organization}
-                  </a>
+                  <TextLink href={role.organizationUrl}>{role.organization}</TextLink>
                 ) : (
                   role.organization
                 )}
@@ -74,7 +73,7 @@ const emailHref = withMailSubject(requireSocial("Email").href, collaborationSubj
         }
       </ul>
       <p class="mt-8">
-        <a class="text-ink hover:text-teal" href="/resume/">View resume</a>
+        <TextLink href="/resume/">View resume</TextLink>
       </p>
       <h2 class="mt-14 text-3xl text-ink">Collaboration</h2>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
@@ -87,9 +86,7 @@ const emailHref = withMailSubject(requireSocial("Email").href, collaborationSubj
                 <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                   {projects.map((project) => (
                     <li>
-                      <a class="text-ink hover:text-teal" href={`/projects/${project.slug}/`}>
-                        {project.name}
-                      </a>
+                      <TextLink href={`/projects/${project.slug}/`}>{project.name}</TextLink>
                     </li>
                   ))}
                 </ul>

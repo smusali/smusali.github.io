@@ -3,6 +3,7 @@ import { Picture } from "astro:assets";
 import { render } from "astro:content";
 import Container from "@/components/Container.astro";
 import Section from "@/components/Section.astro";
+import TextLink from "@/components/TextLink.astro";
 import { displaySize, placeAndYear, publishedJourneys, type JourneyEntry } from "@/data/journeys";
 import { pageTitle } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -62,7 +63,7 @@ const { Content } = await render(entry);
         )
       }
       <p class="mt-12">
-        <a class="text-ink hover:text-teal" href="/journeys/">All Journeys</a>
+        <TextLink href="/journeys/">All Journeys</TextLink>
       </p>
     </Section>
   </Container>

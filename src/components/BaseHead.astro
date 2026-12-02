@@ -6,6 +6,7 @@ interface Props {
   title: string;
   description: string;
   type?: OpenGraphType;
+  robots?: "noindex";
 }
 
 interface SocialImage {
@@ -22,18 +23,19 @@ const socialImage: SocialImage = {
   mimeType: "image/png",
 };
 
-const { title, description, type = "website" } = Astro.props;
+const { title, description, type = "website", robots } = Astro.props;
 const origin = requireSite(Astro.site);
 const canonical = new URL(Astro.url.pathname, origin);
 const image = new URL(socialImage.pathname, origin);
 const imageAlt = `${site.name}, ${site.role}`;
 ---
 
-<Font cssVariable="--font-maven" preload />
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<Font cssVariable="--font-maven" preload />
 <title>{title}</title>
 <meta name="description" content={description} />
+{robots !== undefined && <meta name="robots" content={robots} />}
 <link rel="canonical" href={canonical.href} />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

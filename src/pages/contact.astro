@@ -3,6 +3,7 @@ import Button from "@/components/Button.astro";
 import Card from "@/components/Card.astro";
 import Container from "@/components/Container.astro";
 import Section from "@/components/Section.astro";
+import TextLink from "@/components/TextLink.astro";
 import { collaborationSubject } from "@/data/consulting";
 import { requireSocial } from "@/data/profile";
 import { formatLink, pageTitle, site, withMailSubject } from "@/data/site";
@@ -23,7 +24,7 @@ const channels = site.social.filter((item) => item.label !== "Email");
       <p class="mt-6 max-w-prose text-lg text-muted">{summary}</p>
       <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
         <Button href={emailHref}>Email</Button>
-        <a class="text-ink hover:text-teal" href={emailHref}>{formatLink(email.href)}</a>
+        <TextLink href={emailHref}>{formatLink(email.href)}</TextLink>
       </div>
       <p class="mt-6 max-w-prose text-ink">{guidance}</p>
       <ul class="mt-10 grid gap-4 sm:grid-cols-2">
@@ -38,7 +39,7 @@ const channels = site.social.filter((item) => item.label !== "Email");
         }
       </ul>
       <p class="mt-10">
-        <a class="text-ink hover:text-teal" href="/consulting/">Consulting</a>
+        <TextLink href="/consulting/">Consulting</TextLink>
       </p>
     </Section>
   </Container>

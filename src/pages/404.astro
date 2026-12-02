@@ -1,0 +1,20 @@
+---
+import Button from "@/components/Button.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const description = "That page is not on this site.";
+---
+
+<BaseLayout title={pageTitle("Page not found")} description={description} robots="noindex">
+  <Container>
+    <Section title="Page not found">
+      <p class="mt-6 max-w-prose text-lg text-muted">{description}</p>
+      <div class="mt-10">
+        <Button href="/">Back home</Button>
+      </div>
+    </Section>
+  </Container>
+</BaseLayout>

@@ -102,3 +102,57 @@ After the domain cutover, confirm each site:
 - `https://smusali.github.io/<repository>/latest/` redirects to the same path on `smusali.dev`.
 
 GitHub redirects the old `smusali.github.io/<repository>/...` links, including versioned paths, after the custom domain is active. This site does not add its own redirect files.
+
+## Share the site
+
+`npm run build` writes `dist/`. `npm run qa` then checks that build: internal links and assets, one heading and alt text on every page, shared profile text, desktop and mobile navigation, contact and resume actions, and Lighthouse on representative pages. Performance, accessibility, and SEO need 90 or better. Run both before sharing a change:
+
+```bash
+npm run build
+npm run qa
+```
+
+### Publish an essay
+
+Add `src/content/writing/<name>.md`. The page title is the heading, so the body starts at a second-level heading. A `draft: true` essay stays out of the production build.
+
+```md
+---
+title: Note title
+description: One sentence summary.
+published: 2026-12-01
+tags:
+  - infrastructure
+draft: false
+---
+
+## Section
+
+A sentence can include a [link](/projects/).
+```
+
+### Publish a photograph
+
+Add `src/content/journeys/<name>.md` and put the image beside that file. `image` is a path relative to the note. `alt` is required. `caption`, `location`, `year`, and `featured` are optional. The build strips EXIF, IPTC, and XMP from published rasters. Set `featured: true` to show the photograph on the homepage.
+
+```md
+---
+title: Coast
+image: ./coast.jpg
+alt: Evening light on a rocky coast.
+caption: Last light on the rocks.
+location: Big Sur
+year: 2026
+featured: false
+draft: false
+---
+```
+
+### Outside this repository
+
+These steps are not part of the build.
+
+1. On GitHub, open [profile settings](https://github.com/settings/profile) and set Website to `https://smusali.dev`. Set the same URL on this repository's About website field.
+2. On LinkedIn, open contact info and add website `https://smusali.dev` with the label Personal.
+3. After `main` is pushed, confirm the Pages workflow is green, `https://smusali.dev` loads, `https://www.smusali.dev` redirects to the apex, and the certificate is valid. Run Lighthouse once on `https://smusali.dev`. The local check uses HTTP, so it cannot see that certificate. Best Practices there should pass with HTTPS.
+4. The four documentation sites still deploy from their own repositories. Use the steps under Documentation sites. This repository must not gain pages at `checkOwners`, `echoChain`, `mcp4api`, or `mcp-cross-exam`.

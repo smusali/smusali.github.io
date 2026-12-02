@@ -24,7 +24,7 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: "22"
-          build-cmd: npx playwright install-deps chromium && npm run build
+          build-cmd: npx playwright install-deps chromium && npm run build && npm run qa
 
   deploy:
     needs: build

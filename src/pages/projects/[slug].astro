@@ -2,6 +2,7 @@
 import Button from "@/components/Button.astro";
 import Container from "@/components/Container.astro";
 import Section from "@/components/Section.astro";
+import TextLink from "@/components/TextLink.astro";
 import { projectLinks, projects, type Project } from "@/data/projects";
 import { pageTitle } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -46,7 +47,7 @@ const links = projectLinks(project);
         {project.highlights.map((highlight) => <li>{highlight}</li>)}
       </ul>
       <p class="mt-12">
-        <a class="text-ink hover:text-teal" href="/projects/">All Work</a>
+        <TextLink href="/projects/">All Work</TextLink>
       </p>
     </Section>
   </Container>

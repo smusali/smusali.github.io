@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Container from "@/components/Container.astro";
 import Section from "@/components/Section.astro";
+import TextLink from "@/components/TextLink.astro";
 import { formatPublished, publishedDateTime, publishedWriting, type WritingEntry } from "@/data/writing";
 import { pageTitle } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -38,7 +39,7 @@ const datetime = publishedDateTime(entry.data.published);
         <Content />
       </div>
       <p class="mt-12">
-        <a class="text-ink hover:text-teal" href="/writing/">All Writing</a>
+        <TextLink href="/writing/">All Writing</TextLink>
       </p>
     </Section>
   </Container>

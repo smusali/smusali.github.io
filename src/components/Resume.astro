@@ -1,4 +1,5 @@
 ---
+import TextLink from "@/components/TextLink.astro";
 import { formatRange, formatYears, profile, requireSocial, resumeSections } from "@/data/profile";
 import { formatLink } from "@/data/site";
 
@@ -31,9 +32,9 @@ for (const item of profile.social) {
       contactLinks.map((item) => (
         <>
           {", "}
-          <a class="text-ink hover:text-teal" rel="me" href={item.href}>
+          <TextLink rel="me" href={item.href}>
             {item.label}
-          </a>
+          </TextLink>
         </>
       ))
     }
@@ -54,9 +55,7 @@ for (const item of profile.social) {
               {role.title}
               {", "}
               {role.organizationUrl ? (
-                <a class="hover:text-teal" href={role.organizationUrl}>
-                  {role.organization}
-                </a>
+                <TextLink href={role.organizationUrl}>{role.organization}</TextLink>
               ) : (
                 role.organization
               )}
@@ -84,9 +83,7 @@ for (const item of profile.social) {
         profile.projects.map((project) => (
           <article class="mt-8">
             <h3 class="text-xl text-ink">
-              <a class="hover:text-teal" href={project.repository}>
-                {project.name}
-              </a>
+              <TextLink href={project.repository}>{project.name}</TextLink>
             </h3>
             <p class="mt-2 max-w-prose text-ink">{project.summary}</p>
           </article>
@@ -108,9 +105,7 @@ for (const item of profile.social) {
             </h3>
             <p class="mt-1 text-ink">
               {entry.organizationUrl ? (
-                <a class="hover:text-teal" href={entry.organizationUrl}>
-                  {entry.organization}
-                </a>
+                <TextLink href={entry.organizationUrl}>{entry.organization}</TextLink>
               ) : (
                 entry.organization
               )}

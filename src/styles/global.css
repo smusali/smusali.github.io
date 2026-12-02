@@ -52,6 +52,19 @@ li {
   outline-offset: 3px;
 }
 
+.text-link,
+.prose a {
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-brass);
+  text-underline-offset: 0.15em;
+}
+
+.text-link:hover,
+.prose a:hover {
+  color: var(--color-teal);
+}
+
 @media (width < 48rem) {
   [data-site-header]:not([data-nav-ready]) #site-nav {
     display: none;

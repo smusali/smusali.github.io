@@ -2,6 +2,7 @@
 import Button from "@/components/Button.astro";
 import Container from "@/components/Container.astro";
 import Section from "@/components/Section.astro";
+import TextLink from "@/components/TextLink.astro";
 import { formatRange, profile, resumeSections } from "@/data/profile";
 import { pageTitle } from "@/data/site";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -25,9 +26,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
                 {role.title}
                 {", "}
                 {role.organizationUrl ? (
-                  <a class="hover:text-teal" href={role.organizationUrl}>
-                    {role.organization}
-                  </a>
+                  <TextLink href={role.organizationUrl}>{role.organization}</TextLink>
                 ) : (
                   role.organization
                 )}
