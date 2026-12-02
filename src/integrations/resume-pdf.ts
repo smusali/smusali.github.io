@@ -3,13 +3,21 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { preview, type AstroIntegration } from "astro";
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist/legacy/build/pdf.mjs";
+import type { TextItem, TextMarkedContent } from "pdfjs-dist/types/src/display/api";
 import { chromium, type Browser } from "playwright";
 import { profile, resumeSections } from "../data/profile";
 
 const require = createRequire(import.meta.url);
 
-/** Keep this margin equal to the @page rule in src/styles/resume.css. */
-const resumeMargin = "0.7in";
+/** Keep these margins equal to the @page rule in src/styles/resume.css. */
+const resumeMargin = {
+  top: "0.7in",
+  right: "0.7in",
+  bottom: "0.85in",
+  left: "0.7in",
+} as const;
+
+const resumeFooter = `${profile.name} Resume`;
 
 const markers: readonly string[] = [
   profile.name,
@@ -51,6 +59,16 @@ function assertResumeOrder(text: string): void {
   }
 }
 
+function assertResumeFooter(text: string): void {
+  if (!text.includes(resumeFooter)) {
+    throw new Error("Resume PDF is missing its footer.");
+  }
+}
+
+function isTextItem(item: TextItem | TextMarkedContent): item is TextItem {
+  return "str" in item;
+}
+
 async function readResumeText(filePath: string): Promise<string> {
   const workerPath = require.resolve("pdfjs-dist/legacy/build/pdf.worker.mjs");
   GlobalWorkerOptions.workerSrc = pathToFileURL(workerPath).href;
@@ -66,7 +84,7 @@ async function readResumeText(filePath: string): Promise<string> {
       const content = await page.getTextContent();
 
       for (const item of content.items) {
-        if ("str" in item) {
+        if (isTextItem(item)) {
           parts.push(item.str);
         }
       }
@@ -99,16 +117,17 @@ export function resumePdf(): AstroIntegration {
             await document.fonts.ready;
           });
 
+          const family = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+
+          if (!family.toLowerCase().includes("maven pro")) {
+            throw new Error("Resume is not using Maven Pro.");
+          }
+
           const output = fileURLToPath(new URL("resume.pdf", dir));
           await page.pdf({
             path: output,
             format: "Letter",
-            margin: {
-              top: resumeMargin,
-              right: resumeMargin,
-              bottom: resumeMargin,
-              left: resumeMargin,
-            },
+            margin: resumeMargin,
             preferCSSPageSize: true,
             printBackground: false,
             tagged: true,
@@ -117,6 +136,7 @@ export function resumePdf(): AstroIntegration {
 
           const text = await readResumeText(output);
           assertResumeOrder(text);
+          assertResumeFooter(text);
           logger.info("Wrote resume.pdf");
         } finally {
           if (browser !== undefined) {

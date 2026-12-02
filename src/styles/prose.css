@@ -12,8 +12,6 @@
 .prose h1,
 .prose h2,
 .prose h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.3;
   color: var(--color-ink);
@@ -39,9 +37,6 @@
 
 .prose a {
   color: var(--color-ink);
-  text-decoration: underline;
-  text-decoration-color: var(--color-brass);
-  text-underline-offset: 0.2em;
 }
 
 .prose a:hover {

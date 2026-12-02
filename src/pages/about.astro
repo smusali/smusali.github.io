@@ -16,12 +16,12 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       <div class="mt-10">
         <Button href="/resume/">View resume</Button>
       </div>
-      <h2 class="mt-16 font-serif text-3xl text-ink">{resumeSections.experience}</h2>
+      <h2 class="mt-14 text-3xl text-ink">{resumeSections.experience}</h2>
       <ul class="mt-8 max-w-prose">
         {
           profile.experience.map((role) => (
             <li class="mt-8">
-              <h3 class="font-serif text-xl text-ink">
+              <h3 class="text-xl text-ink">
                 {role.title}
                 {", "}
                 {role.organizationUrl ? (
@@ -41,7 +41,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           ))
         }
       </ul>
-      <h2 class="mt-16 font-serif text-3xl text-ink">{resumeSections.skills}</h2>
+      <h2 class="mt-14 text-3xl text-ink">{resumeSections.skills}</h2>
       <dl class="mt-6 max-w-prose">
         {
           profile.skills.map((group) => (

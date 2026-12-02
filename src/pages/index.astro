@@ -17,14 +17,14 @@ const featuredPhotographs = await featuredJourneys();
 <BaseLayout title={pageTitle(site.name)} description={site.description}>
   <Container>
     <Section>
-      <h1 class="font-serif text-5xl tracking-tight text-ink md:text-6xl">{site.name}</h1>
-      <p class="mt-4 font-serif text-2xl text-muted">{site.role}</p>
+      <h1 class="text-5xl tracking-tight text-ink md:text-6xl">{site.name}</h1>
+      <p class="mt-4 font-medium text-2xl text-muted">{site.role}</p>
       <p class="mt-8 max-w-prose text-lg leading-relaxed text-ink">{site.description}</p>
       <div class="mt-10 flex flex-col gap-3 sm:flex-row">
         <Button href={primaryAction.href}>{primaryAction.label}</Button>
         <Button href={secondaryAction.href} variant="secondary">{secondaryAction.label}</Button>
       </div>
-      <h2 class="mt-20 font-serif text-3xl text-ink">Work</h2>
+      <h2 class="mt-14 text-3xl text-ink">Work</h2>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
         {
           featured.map((project) => (
@@ -37,7 +37,7 @@ const featuredPhotographs = await featuredJourneys();
       {
         featuredPhotographs.length > 0 && (
           <>
-            <h2 class="mt-20 font-serif text-3xl text-ink">Journeys</h2>
+            <h2 class="mt-14 text-3xl text-ink">Journeys</h2>
             <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {featuredPhotographs.map((entry) => (
                 <li class="h-full">

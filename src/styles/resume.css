@@ -1,7 +1,22 @@
-/* Keep this margin equal to the resume PDF margin in src/integrations/resume-pdf.ts. */
+/* Keep these margins equal to the resume PDF margin in src/integrations/resume-pdf.ts. */
 @page {
   size: letter;
   margin: 0.7in;
+  margin-bottom: 0.85in;
+
+  @bottom-left {
+    content: "Samir Musali Resume";
+    font-family: var(--font-maven), sans-serif;
+    font-size: 9pt;
+    color: #000;
+  }
+
+  @bottom-right {
+    content: counter(page);
+    font-family: var(--font-maven), sans-serif;
+    font-size: 9pt;
+    color: #000;
+  }
 }
 
 @media print {
@@ -14,7 +29,7 @@
   .resume {
     max-width: none;
     color: #000;
-    font-family: Georgia, "Times New Roman", Times, serif;
+    font-family: var(--font-maven), sans-serif;
     font-size: 10.5pt;
     line-height: 1.25;
     letter-spacing: 0;
@@ -32,7 +47,7 @@
   .resume li,
   .resume dt,
   .resume dd {
-    font-family: Georgia, "Times New Roman", Times, serif;
+    font-family: var(--font-maven), sans-serif;
     letter-spacing: 0;
     color: #000;
   }

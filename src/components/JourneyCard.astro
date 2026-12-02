@@ -24,7 +24,7 @@ const place = placeAndYear(entry.data.location, entry.data.year);
       class="block w-full"
     />
     <span class="flex flex-col gap-1 px-5 py-5">
-      <span class="font-serif text-xl">{entry.data.title}</span>
+      <span class="font-medium text-xl">{entry.data.title}</span>
       {place !== undefined && <span class="text-sm text-muted">{place}</span>}
     </span>
   </a>

@@ -11,7 +11,7 @@ const pathname = Astro.url.pathname;
   data-site-header
 >
   <Container class="relative flex min-h-(--header-height) items-center justify-between gap-6">
-    <a class="font-serif text-lg text-ink" href="/">{site.name}</a>
+    <a class="font-medium text-lg text-ink" href="/">{site.name}</a>
     <button
       class="px-1 py-2 text-sm text-ink md:hidden"
       type="button"
@@ -37,9 +37,7 @@ const pathname = Astro.url.pathname;
                   aria-current={current ? "page" : undefined}
                   class:list={[
                     "text-sm",
-                    current
-                      ? "text-teal underline decoration-brass decoration-1 underline-offset-4"
-                      : "text-ink hover:text-teal",
+                    current ? "font-medium text-teal" : "text-ink hover:text-teal",
                   ]}
                 >
                   {item.label}

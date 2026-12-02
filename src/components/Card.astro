@@ -11,14 +11,14 @@ const frame = "flex flex-col gap-2 border border-brass px-5 py-5";
 {
   href ? (
     <a class:list={[frame, "text-ink hover:text-teal"]} href={href}>
-      <span class="font-serif text-xl">{title}</span>
+      <span class="font-medium text-xl">{title}</span>
       <span class="text-sm text-muted">
         <slot />
       </span>
     </a>
   ) : (
     <article class={frame}>
-      <span class="font-serif text-xl text-ink">{title}</span>
+      <span class="font-medium text-xl text-ink">{title}</span>
       <span class="text-sm text-muted">
         <slot />
       </span>

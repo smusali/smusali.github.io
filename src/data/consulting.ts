@@ -21,7 +21,7 @@ export const consultingSummary =
 
 export const expertiseAreas = [
   {
-    title: "Platform and backend architecture",
+    title: "Platform and Backend Architecture",
     summary: "Production backends, data paths, and the operational controls around them.",
     problems: [
       "An API is hard to operate because latency, errors, and deploys are not visible together.",
@@ -30,7 +30,7 @@ export const expertiseAreas = [
     ],
   },
   {
-    title: "Production AI and agent infrastructure",
+    title: "Production AI and Agent Infrastructure",
     summary:
       "Agent access to external tools, MCP servers, and workflows that keep production data usable without exposing PII.",
     problems: [
@@ -40,7 +40,7 @@ export const expertiseAreas = [
     ],
   },
   {
-    title: "API integrations and developer tooling",
+    title: "API Integrations and Developer Tooling",
     summary: "OAuth and SSO integrations, ingestion connectors, and the libraries and pipelines used to ship them.",
     problems: [
       "A product needs many third-party connectors without a separate project for each vendor.",
@@ -52,18 +52,18 @@ export const expertiseAreas = [
 
 export const collaborationOptions = [
   {
-    title: "Technical advisory",
+    title: "Technical Advisory",
     summary: "A focused review of a platform, an agent integration, or an API design.",
     showProjects: false,
   },
   {
-    title: "Engineering collaboration",
+    title: "Engineering Collaboration",
     summary:
       "Hands-on work on backend services, data pipelines, agent infrastructure, or the tooling around them.",
     showProjects: false,
   },
   {
-    title: "Open source",
+    title: "Open Source",
     summary: "Collaboration on the published tools, from problem framing through a working implementation.",
     showProjects: true,
   },

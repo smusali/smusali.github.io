@@ -10,10 +10,11 @@
   --color-brass: #8d7349;
   --color-line: #ddd4c4;
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-
   --container-page: 64rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-maven), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -24,6 +25,26 @@ html {
   color-scheme: light;
   scroll-padding-top: var(--header-height);
   background-color: var(--color-paper);
+}
+
+h1 {
+  font-weight: 600;
+}
+
+h2,
+h3 {
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }
 
 :focus-visible {

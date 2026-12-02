@@ -242,7 +242,7 @@ export const profile = {
   experience,
   education: [
     {
-      credential: "Bachelor's degree",
+      credential: "Bachelor's Degree",
       field: "Computer Science",
       organization: "University of Waterloo",
       organizationUrl: "https://uwaterloo.ca",
@@ -254,7 +254,7 @@ export const profile = {
     { label: "Programming", items: ["Python", "JavaScript", "Ruby", "SQL"] },
     { label: "Backend", items: ["FastAPI", "GraphQL", "gRPC"] },
     {
-      label: "Cloud and data",
+      label: "Cloud and Data",
       items: ["Google Cloud", "AWS", "ClickHouse", "PostgreSQL", "Docker", "Terraform"],
     },
   ],
