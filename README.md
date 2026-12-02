@@ -25,7 +25,7 @@ The canonical site URL is `https://smusali.dev`.
 ## Structure
 
 ```text
-public/          files copied as-is, including CNAME and the favicon
+public/          files copied as-is, including CNAME, the favicon, and the social image
 src/assets/      images processed by Astro
 src/components/  reusable interface pieces
 src/content/     writing and other collections
@@ -35,7 +35,7 @@ src/pages/       routes
 src/styles/      global CSS
 ```
 
-`siteOrigin` in `src/data/site-origin.ts` is the single source for the canonical origin. `src/data/profile.ts` and the documentation URLs read it. `astro.config.ts` reads `url` from `src/data/site.ts`, which copies `profile.url`. Page heads build canonical links from that configured origin.
+`siteOrigin` in `src/data/site-origin.ts` is the single source for the canonical origin. `src/data/profile.ts` and the documentation URLs read it. `astro.config.ts` reads `url` from `src/data/site.ts`, which copies `profile.url`. Page heads build canonical links and social cards from that configured origin. The sitemap and `robots.txt` use it too.
 
 ## Manual setup
 
@@ -60,18 +60,26 @@ Documentation URLs are built from `siteOrigin`, so they follow that value.
 
 ### When you are ready to publish
 
-Leave GitHub Pages off until the deploy workflow is in the repository. Pushing `public/CNAME` before DNS exists makes GitHub report a broken custom domain.
+`.github/workflows/deploy.yml` builds the site and deploys it when `main` changes. GitHub Pages must use GitHub Actions as its source. `public/CNAME` records the hostname. With an Actions source, GitHub reads the custom domain from the repository Pages setting, not from that file.
 
-1. **GitHub Pages source.** Open [Settings, then Pages](https://github.com/smusali/smusali.github.io/settings/pages). Set Source to GitHub Actions after the workflow exists.
-2. **Custom domain on that same page.** Enter `smusali.dev`. If GitHub shows a verification TXT record, add that exact name and value in DNS. The token is issued on that page. Turn on Enforce HTTPS after the certificate is ready.
-3. **Squarespace DNS** for the registered domain `smusali.dev` (Domains, then the domain, then DNS settings). Remove parking records that point the apex at Squarespace. Then add:
+1. **GitHub Pages source.** After `main` is pushed, open [Settings, then Pages](https://github.com/smusali/smusali.github.io/settings/pages). Set Source to GitHub Actions. If the first run fails because the source was still unset, rerun that workflow.
+2. **Verify the domain.** In GitHub profile settings, under Pages, add `smusali.dev`. Add the TXT record GitHub shows in Squarespace DNS. The host is `_github-pages-challenge-smusali`. Confirm the record, click Verify, and leave the TXT record in place. This stops another GitHub user from attaching the domain.
+
+   ```bash
+   dig _github-pages-challenge-smusali.smusali.dev +nostats +nocomments +nocmd TXT
+   ```
+
+3. **Custom domain.** On the repository Pages page, save `smusali.dev`. GitHub recommends saving the domain before the public DNS cutover. A temporary broken-domain warning is expected until the records propagate.
+4. **Squarespace DNS** for the registered domain `smusali.dev` (Domains, then the domain, then DNS settings). Remove parking A, AAAA, and `www` records that point at Squarespace. Do not change nameservers, do not add a wildcard record, and do not use Squarespace URL forwarding for `www`. Then add:
    - four `A` records on `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - four `AAAA` records on `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`
    - one `CNAME` on `www` to `smusali.github.io`
-4. Confirm `https://smusali.dev` loads and `https://www.smusali.dev` redirects to the apex. No other host, adapter, or paid plan is required.
+5. **HTTPS.** When the certificate exists, turn on Enforce HTTPS. GitHub then redirects `http` to `https`, and `https://www.smusali.dev` to `https://smusali.dev`, because the saved custom domain is the apex.
+6. Confirm `https://smusali.dev` loads with no certificate warning, and that `https://www.smusali.dev` redirects to the apex. Hosting stays on free GitHub Pages for this public repository. No other host, adapter, or paid plan is required.
 
 ### Documentation sites
 
-The four project sites stay in their own repositories and deploy on their own. After the user site custom domain is active, GitHub serves them at `https://smusali.dev/<repository>/`. This repository does not copy those docs, and it must not add pages or files at `checkOwners`, `echoChain`, `mcp4api`, or `mcp-cross-exam`.
+The four project sites stay in their own repositories and deploy on their own. The Pages workflow publishes only this site. After the apex responds from GitHub, GitHub serves the project sites at `https://smusali.dev/<repository>/`. This repository does not copy those docs, and it must not add pages or files at `checkOwners`, `echoChain`, `mcp4api`, or `mcp-cross-exam`.
 
 Those URLs currently show the Squarespace "Coming Soon" page. Change each project's `site_url` only after `https://smusali.dev/<repository>/` returns the documentation site. A redeploy before that writes canonical URLs at the parking page.
 

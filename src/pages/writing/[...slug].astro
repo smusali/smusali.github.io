@@ -26,7 +26,7 @@ const published = formatPublished(entry.data.published);
 const datetime = publishedDateTime(entry.data.published);
 ---
 
-<BaseLayout title={pageTitle(entry.data.title)} description={entry.data.description}>
+<BaseLayout title={pageTitle(entry.data.title)} description={entry.data.description} type="article">
   <Container>
     <Section title={entry.data.title}>
       <p class="mt-6 text-sm text-muted">

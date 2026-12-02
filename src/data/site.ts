@@ -4,6 +4,8 @@ import { profile, type SocialLink } from "@/data/profile";
 
 export type { SocialLink };
 
+export type OpenGraphType = "website" | "article";
+
 export interface Site {
   name: string;
   role: string;
