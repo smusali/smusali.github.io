@@ -1,9 +1,8 @@
 /** Public site identity. The hostname in public/CNAME must match url. */
 
-export interface SocialLink {
-  label: "GitHub" | "LinkedIn" | "X" | "Email";
-  href: string;
-}
+import { profile, type SocialLink } from "@/data/profile";
+
+export type { SocialLink };
 
 export interface Site {
   name: string;
@@ -14,16 +13,11 @@ export interface Site {
 }
 
 export const site: Site = {
-  name: "Samir Musali",
-  role: "Software Engineer & Open-Source Builder",
-  description: "I build the infrastructure behind ambitious products.",
-  url: "https://smusali.dev",
-  social: [
-    { label: "GitHub", href: "https://github.com/smusali" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/samirmusali" },
-    { label: "X", href: "https://x.com/samirmusali" },
-    { label: "Email", href: "mailto:samir.musali@gmail.com" },
-  ],
+  name: profile.name,
+  role: profile.role,
+  description: profile.description,
+  url: profile.url,
+  social: profile.social,
 };
 
 export function requireSite(siteUrl: URL | undefined): URL {

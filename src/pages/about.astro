@@ -1,5 +1,57 @@
 ---
-import TextPage from "@/components/TextPage.astro";
+import Button from "@/components/Button.astro";
+import Container from "@/components/Container.astro";
+import Section from "@/components/Section.astro";
+import { formatRange, profile, resumeSections } from "@/data/profile";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
-<TextPage title="About" summary="A biography will be published here." />
+<BaseLayout title={pageTitle("About")} description={profile.summary}>
+  <Container>
+    <Section title="About">
+      <div class="mt-6 max-w-prose space-y-4 text-lg leading-relaxed text-ink">
+        {profile.biography.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="mt-10">
+        <Button href="/resume/">View resume</Button>
+      </div>
+      <h2 class="mt-16 font-serif text-3xl text-ink">{resumeSections.experience}</h2>
+      <ul class="mt-8 max-w-prose">
+        {
+          profile.experience.map((role) => (
+            <li class="mt-8">
+              <h3 class="font-serif text-xl text-ink">
+                {role.title}
+                {", "}
+                {role.organizationUrl ? (
+                  <a class="hover:text-teal" href={role.organizationUrl}>
+                    {role.organization}
+                  </a>
+                ) : (
+                  role.organization
+                )}
+              </h3>
+              <p class="mt-1 text-sm text-muted">
+                {formatRange(role.range)}
+                {", "}
+                {role.location}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+      <h2 class="mt-16 font-serif text-3xl text-ink">{resumeSections.skills}</h2>
+      <dl class="mt-6 max-w-prose">
+        {
+          profile.skills.map((group) => (
+            <div class="mt-4">
+              <dt class="text-ink">{group.label}</dt>
+              <dd class="text-muted">{group.items.join(", ")}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </Section>
+  </Container>
+</BaseLayout>

@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "postinstall": "playwright install chromium"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -19,6 +20,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "pdfjs-dist": "^6.5.438",
+    "playwright": "^1.65.2",
     "typescript": "^6.0.3"
   }
 }

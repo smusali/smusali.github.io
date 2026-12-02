@@ -1,0 +1,22 @@
+---
+import "@/styles/resume.css";
+import Button from "@/components/Button.astro";
+import Container from "@/components/Container.astro";
+import Resume from "@/components/Resume.astro";
+import { profile } from "@/data/profile";
+import { pageTitle } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title={pageTitle("Resume")} description={profile.summary}>
+  <Container class="print:max-w-none print:px-0">
+    <section class="py-20 print:py-0 md:py-28">
+      <div class="print:hidden">
+        <Button href="/resume.pdf" download="Samir-Musali-Resume.pdf" variant="secondary">
+          Download PDF
+        </Button>
+      </div>
+      <Resume />
+    </section>
+  </Container>
+</BaseLayout>

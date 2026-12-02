@@ -1,0 +1,154 @@
+---
+import { formatRange, formatYears, profile, requireSocial, resumeSections } from "@/data/profile";
+import { formatLink } from "@/data/site";
+
+interface ContactLink {
+  href: string;
+  label: string;
+}
+
+const email = requireSocial("Email");
+const contactLinks: ContactLink[] = [
+  { href: email.href, label: formatLink(email.href) },
+  { href: profile.url, label: formatLink(profile.url) },
+];
+
+for (const item of profile.social) {
+  if (item.label === "Email") {
+    continue;
+  }
+
+  contactLinks.push({ href: item.href, label: formatLink(item.href) });
+}
+---
+
+<article class="resume mt-10 print:mt-0">
+  <h1 class="font-serif text-4xl text-ink md:text-5xl">{profile.name}</h1>
+  <p class="mt-3 font-serif text-xl text-muted">{profile.role}</p>
+  <p class="mt-4 max-w-prose text-sm leading-relaxed text-muted">
+    {profile.location}
+    {
+      contactLinks.map((item) => (
+        <>
+          {", "}
+          <a class="text-ink hover:text-teal" rel="me" href={item.href}>
+            {item.label}
+          </a>
+        </>
+      ))
+    }
+  </p>
+
+  <section class="mt-12">
+    <h2 class="font-serif text-2xl text-ink">{resumeSections.summary}</h2>
+    <p class="mt-4 max-w-prose leading-relaxed text-ink">{profile.summary}</p>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="font-serif text-2xl text-ink">{resumeSections.experience}</h2>
+    <div class="mt-6">
+      {
+        profile.experience.map((role) => (
+          <article class="mt-8">
+            <h3 class="font-serif text-xl text-ink">
+              {role.title}
+              {", "}
+              {role.organizationUrl ? (
+                <a class="hover:text-teal" href={role.organizationUrl}>
+                  {role.organization}
+                </a>
+              ) : (
+                role.organization
+              )}
+            </h3>
+            <p class="mt-1 text-sm text-muted">
+              {formatRange(role.range)}
+              {", "}
+              {role.location}
+            </p>
+            <ul class="mt-3 list-disc space-y-1 pl-5 text-ink">
+              {role.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="font-serif text-2xl text-ink">{resumeSections.projects}</h2>
+    <div class="mt-6">
+      {
+        profile.projects.map((project) => (
+          <article class="mt-8">
+            <h3 class="font-serif text-xl text-ink">{project.name}</h3>
+            <p class="mt-2 max-w-prose text-ink">{project.summary}</p>
+            <p class="mt-2 text-sm">
+              <a class="text-ink hover:text-teal" href={project.repository}>
+                {formatLink(project.repository)}
+              </a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="font-serif text-2xl text-ink">{resumeSections.education}</h2>
+    <div class="mt-6">
+      {
+        profile.education.map((entry) => (
+          <article class="mt-8">
+            <h3 class="font-serif text-xl text-ink">
+              {entry.credential}
+              {" in "}
+              {entry.field}
+            </h3>
+            <p class="mt-1 text-ink">
+              {entry.organizationUrl ? (
+                <a class="hover:text-teal" href={entry.organizationUrl}>
+                  {entry.organization}
+                </a>
+              ) : (
+                entry.organization
+              )}
+            </p>
+            <p class="mt-1 text-sm text-muted">{formatYears(entry.startYear, entry.endYear)}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="font-serif text-2xl text-ink">{resumeSections.skills}</h2>
+    <dl class="mt-6 max-w-prose">
+      {
+        profile.skills.map((group) => (
+          <div class="mt-4">
+            <dt class="text-ink">{group.label}</dt>
+            <dd class="text-muted">{group.items.join(", ")}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="mt-12">
+    <h2 class="font-serif text-2xl text-ink">{resumeSections.languages}</h2>
+    <ul class="mt-4 list-disc space-y-1 pl-5 text-ink">
+      {
+        profile.languages.map((language) => (
+          <li>
+            {language.name}
+            {", "}
+            {language.proficiency}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</article>

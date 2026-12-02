@@ -2,9 +2,10 @@
 interface Props {
   href: string;
   variant?: "primary" | "secondary";
+  download?: string;
 }
 
-const { href, variant = "primary" } = Astro.props;
+const { href, variant = "primary", download } = Astro.props;
 ---
 
 <a
@@ -15,6 +16,7 @@ const { href, variant = "primary" } = Astro.props;
       : "border border-brass bg-transparent text-ink hover:border-ink",
   ]}
   href={href}
+  download={download}
 >
   <slot />
 </a>
